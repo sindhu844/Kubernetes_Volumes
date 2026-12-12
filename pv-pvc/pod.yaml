@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-demo
+spec:
+  containers:
+    - name: demo-pvc-container
+      image: busybox:1.36
+      command: ["/bin/sh", "-c", "echo hello > /data/sample-pvc.txt && sleep 3600"]
+      volumeMounts:
+        - name: pv-pvc-volume
+          mountPath: /data
+  volumes:
+    - name: pv-pvc-volume
+      persistentVolumeClaim:
+        claimName: persistent-volume-claim
